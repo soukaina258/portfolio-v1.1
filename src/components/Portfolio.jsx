@@ -1003,7 +1003,7 @@ export default function Portfolio() {
                         style={{ top: '120px' }}
                         initial={{ scale: 0 }}
                         whileInView={{ scale: [0, 1.3, 1] }}
-                        viewport={{ once: true }}
+                        viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
                         transition={{ duration: 0.5, delay: 0.2 }}
                     >
                         <div className="absolute inset-0 rounded-full bg-[#E870A4] animate-ping opacity-75"></div>
@@ -1014,7 +1014,7 @@ export default function Portfolio() {
                         style={{ top: '340px' }}
                         initial={{ scale: 0 }}
                         whileInView={{ scale: [0, 1.3, 1] }}
-                        viewport={{ once: true }}
+                        viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
                         transition={{ duration: 0.5, delay: 0.4 }}
                     >
                         <div className="absolute inset-0 rounded-full bg-[#E7C8A0] animate-ping opacity-75"></div>
@@ -1025,7 +1025,7 @@ export default function Portfolio() {
                         style={{ top: '580px' }}
                         initial={{ scale: 0 }}
                         whileInView={{ scale: [0, 1.3, 1] }}
-                        viewport={{ once: true }}
+                        viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
                         transition={{ duration: 0.5, delay: 0.6 }}
                     >
                         <div className="absolute inset-0 rounded-full bg-[#E870A4] animate-ping opacity-75"></div>
@@ -1036,7 +1036,7 @@ export default function Portfolio() {
                         style={{ top: '820px' }}
                         initial={{ scale: 0 }}
                         whileInView={{ scale: [0, 1.3, 1] }}
-                        viewport={{ once: true }}
+                        viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
                         transition={{ duration: 0.5, delay: 0.8 }}
                     >
                         <div className="absolute inset-0 rounded-full bg-[#E7C8A0] animate-ping opacity-75"></div>
@@ -1051,7 +1051,7 @@ export default function Portfolio() {
                             className="code-card relative md:absolute md:top-[50px] md:left-[3%] w-full md:w-[42%] md:rotate-[-2deg] z-10"
                             initial={{ opacity: 0, x: 0 }}
                             whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
+                            viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
                             transition={{ duration: 0.6, delay: 0.1 }}
                         >
                             <div className="terminal-window rounded-lg overflow-hidden shadow-2xl" style={{
@@ -1095,7 +1095,7 @@ export default function Portfolio() {
                             className="code-card relative md:absolute md:top-[270px] md:right-[3%] md:left-auto w-full md:w-[42%] md:rotate-[2deg] z-10"
                             initial={{ opacity: 0, x: 0 }}
                             whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
+                            viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
                             transition={{ duration: 0.6, delay: 0.3 }}
                         >
                             <div className="terminal-window rounded-lg overflow-hidden shadow-2xl" style={{
@@ -1139,7 +1139,7 @@ export default function Portfolio() {
                             className="code-card relative md:absolute md:top-[490px] md:left-[3%] md:right-auto w-full md:w-[42%] md:rotate-[-1deg] z-10"
                             initial={{ opacity: 0, x: 0 }}
                             whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
+                            viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
                             transition={{ duration: 0.6, delay: 0.5 }}
                         >
                             <div className="terminal-window rounded-lg overflow-hidden shadow-2xl" style={{
@@ -1183,7 +1183,7 @@ export default function Portfolio() {
                             className="code-card relative md:absolute md:top-[710px] md:right-[3%] md:left-auto w-full md:w-[42%] md:rotate-[1deg] z-10"
                             initial={{ opacity: 0, x: 0 }}
                             whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
+                            viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
                             transition={{ duration: 0.6, delay: 0.7 }}
                         >
                             <div className="terminal-window rounded-lg overflow-hidden shadow-2xl" style={{
@@ -1714,7 +1714,7 @@ export default function Portfolio() {
                         className="relative group"
                         initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
+                        viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
                         transition={{ duration: 0.6 }}
                     >
 
@@ -1861,7 +1861,7 @@ export default function Portfolio() {
                         className="relative group"
                         initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
+                        viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
                         transition={{ duration: 0.6 }}
                     >
 
@@ -2010,7 +2010,7 @@ export default function Portfolio() {
                         className="relative group"
                         initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
+                        viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
                         transition={{ duration: 0.6, delay: 0.2 }}
                     >
 
@@ -2111,7 +2111,7 @@ export default function Portfolio() {
                         className="relative group"
                         initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
+                        viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
                         transition={{ duration: 0.6, delay: 0.2 }}
                     >
 
@@ -2211,7 +2211,7 @@ export default function Portfolio() {
                         className="relative group"
                         initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
+                        viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
                         transition={{ duration: 0.6 }}
                     >
                         <div
@@ -2337,7 +2337,7 @@ export default function Portfolio() {
                         className="relative group"
                         initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
+                        viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
                         transition={{ duration: 0.6 }}
                     >
                         <div
@@ -2469,7 +2469,7 @@ export default function Portfolio() {
                         className="relative group"
                         initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
+                        viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
                         transition={{ duration: 0.6 }}
                     >
                         <div
@@ -2753,7 +2753,7 @@ export default function Portfolio() {
                             }}
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
+                            viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
                             transition={{ duration: 0.6 }}
                             whileHover={{ y: -8, borderColor: darkMode ? "#E870A4" : "rgba(232, 112, 164, 0.5)" }}
                         >
@@ -2798,7 +2798,7 @@ export default function Portfolio() {
                             }}
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
+                            viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
                             transition={{ duration: 0.6, delay: 0.1 }}
                             whileHover={{ y: -8, borderColor: darkMode ? "#E7C8A0" : "rgba(231, 200, 160, 0.5)" }}
                         >
@@ -2842,7 +2842,7 @@ export default function Portfolio() {
                             }}
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
+                            viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
                             transition={{ duration: 0.6, delay: 0.2 }}
                             whileHover={{ y: -8, borderColor: darkMode ? "#E870A4" : "rgba(232, 112, 164, 0.5)" }}
                         >
@@ -2886,7 +2886,7 @@ export default function Portfolio() {
                             }}
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
+                            viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
                             transition={{ duration: 0.6, delay: 0.3 }}
                             whileHover={{ y: -8, borderColor: darkMode ? "#E7C8A0" : "rgba(231, 200, 160, 0.5)" }}
                         >
@@ -2968,14 +2968,14 @@ export default function Portfolio() {
                             className="space-y-4"
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
+                            viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
                             transition={{ duration: 0.8 }}
                         >
                             <motion.div 
                                 className="inline-block px-4 py-2 rounded-full border border-[#E870A4]/30 bg-[#E870A4]/10 backdrop-blur-sm mb-6"
                                 initial={{ opacity: 0, scale: 0.8 }}
                                 whileInView={{ opacity: 1, scale: 1 }}
-                                viewport={{ once: true }}
+                                viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
                                 transition={{ duration: 0.5 }}
                             >
                                 <span className="text-[#E870A4] text-sm sm:text-base font-medium tracking-wide">💼 Available for Projects</span>
@@ -2986,7 +2986,7 @@ export default function Portfolio() {
                                     className="inline-block"
                                     initial={{ opacity: 0, x: -20 }}
                                     whileInView={{ opacity: 1, x: 0 }}
-                                    viewport={{ once: true }}
+                                    viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
                                     transition={{ duration: 0.6, delay: 0.2 }}
                                 >
                                     Let's create
@@ -2996,7 +2996,7 @@ export default function Portfolio() {
                                     className="inline-block bg-gradient-to-r from-[#E870A4] via-[#E7C8A0] to-[#E870A4] bg-clip-text text-transparent"
                                     initial={{ opacity: 0, x: -20 }}
                                     whileInView={{ opacity: 1, x: 0 }}
-                                    viewport={{ once: true }}
+                                    viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
                                     transition={{ duration: 0.6, delay: 0.4 }}
                                 >
                                     something
@@ -3006,7 +3006,7 @@ export default function Portfolio() {
                                     className="inline-block"
                                     initial={{ opacity: 0, x: -20 }}
                                     whileInView={{ opacity: 1, x: 0 }}
-                                    viewport={{ once: true }}
+                                    viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
                                     transition={{ duration: 0.6, delay: 0.6 }}
                                 >
                                     amazing
@@ -3016,7 +3016,7 @@ export default function Portfolio() {
                                     className="inline-block"
                                     initial={{ opacity: 0, x: -20 }}
                                     whileInView={{ opacity: 1, x: 0 }}
-                                    viewport={{ once: true }}
+                                    viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
                                     transition={{ duration: 0.6, delay: 0.8 }}
                                 >
                                     together
@@ -3040,7 +3040,7 @@ export default function Portfolio() {
                                 className="text-white/70 text-base sm:text-lg md:text-xl max-w-[600px] mt-6"
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
+                                viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
                                 transition={{ duration: 0.6, delay: 1 }}
                             >
                                 Have a project in mind? Let's discuss how we can bring your vision to life with elegant code and thoughtful design.
@@ -3052,7 +3052,7 @@ export default function Portfolio() {
                             className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 mt-8 sm:mt-0"
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
+                            viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
                             transition={{ duration: 0.8, delay: 0.4 }}
                         >
                             <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
@@ -3110,7 +3110,7 @@ export default function Portfolio() {
                             className="w-full"
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
+                            viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
                             transition={{ duration: 0.8, delay: 0.3 }}
                         >
                             <div className="rounded-2xl sm:rounded-3xl bg-white/[0.06] border border-white/10 backdrop-blur-xl p-6 sm:p-8 shadow-2xl">
