@@ -349,6 +349,40 @@
   transform: translateY(0) !important;
 }
 
+/* Safety net: never let a section stay permanently hidden if the
+   IntersectionObserver fails to fire (e.g. very tall sections, JS timing). */
+@keyframes sectionFailSafeReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero,
+.projects,
+.about,
+.contact-container,
+.w-full.my-\[10em\] {
+  animation: sectionFailSafeReveal 0.8s ease-out 2.5s forwards;
+}
+
+.section-animated {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero,
+  .projects,
+  .about,
+  .contact-container,
+  .w-full.my-\[10em\] {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 /* Project cards staggered animation */
 .projects .transform-gpu {
   opacity: 0;
