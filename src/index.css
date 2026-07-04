@@ -1330,3 +1330,106 @@ body, .app {
 .contact-container {
   margin-bottom: 3em;
   }
+
+/* ============================================================
+   Enhanced custom scrollbar
+   ============================================================ */
+html {
+  scrollbar-width: thin;                     /* Firefox */
+  scrollbar-color: #E870A4 transparent;      /* Firefox: thumb / track */
+}
+
+/* WebKit (Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(232, 112, 164, 0.08);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  background-image: linear-gradient(180deg, #E870A4 0%, #E7C8A0 100%);
+  transition: background-image 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-image: linear-gradient(180deg, #E7C8A0 0%, #E870A4 100%);
+  border-width: 2px;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-image: linear-gradient(180deg, #d95a92 0%, #d9b98c 100%);
+}
+
+.dark-theme ::-webkit-scrollbar-track,
+.dark ::-webkit-scrollbar-track {
+  background: rgba(232, 112, 164, 0.06);
+}
+
+/* ============================================================
+   Scroll progress "charging" bar (top of viewport)
+   ============================================================ */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 100%;
+  transform-origin: 0 0;
+  z-index: 200;
+  background: linear-gradient(90deg, #E870A4 0%, #E7C8A0 50%, #E870A4 100%);
+  background-size: 200% 100%;
+  box-shadow: 0 0 12px rgba(232, 112, 164, 0.55);
+  animation: scroll-charge 2.2s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scroll-charge {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* ============================================================
+   Scroll-to-top button
+   ============================================================ */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  z-index: 100;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  color: #fff;
+  background: linear-gradient(135deg, #E870A4 0%, #E7C8A0 100%);
+  box-shadow: 0 8px 24px rgba(232, 112, 164, 0.45);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.scroll-top-btn:hover {
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: 0 12px 30px rgba(232, 112, 164, 0.6);
+}
+
+.scroll-top-btn:active {
+  transform: translateY(-1px) scale(0.96);
+}
+
+/* Circular progress ring around the button */
+.scroll-top-ring {
+  position: absolute;
+  inset: -4px;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}

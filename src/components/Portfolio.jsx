@@ -23,6 +23,8 @@ export default function Portfolio() {
     const [lightboxSrc, setLightboxSrc] = useState(null);
     const [contactForm, setContactForm] = useState({ name: "", email: "", message: "" });
     const [contactStatus, setContactStatus] = useState("idle"); // idle | sending | success | error
+    const [scrollProgress, setScrollProgress] = useState(0); // 0 -> 1
+    const [showScrollTop, setShowScrollTop] = useState(false);
     const resolveSrc = (src) =>
         `${import.meta.env.BASE_URL}${String(src).replace(/^\//, "")}`;
 
@@ -51,6 +53,37 @@ export default function Portfolio() {
             setContactStatus("error");
         }
     };
+
+    // Track scroll progress for the top "charging" bar and scroll-to-top button
+    useEffect(() => {
+        let ticking = false;
+        const updateProgress = () => {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const docHeight =
+                document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? Math.min(scrollTop / docHeight, 1) : 0;
+            setScrollProgress(progress);
+            setShowScrollTop(scrollTop > 400);
+            ticking = false;
+        };
+        const onScroll = () => {
+            if (!ticking) {
+                window.requestAnimationFrame(updateProgress);
+                ticking = true;
+            }
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll);
+        updateProgress();
+        return () => {
+            window.removeEventListener("scroll", onScroll);
+            window.removeEventListener("resize", onScroll);
+        };
+    }, []);
+
+    const scrollToTop = () =>
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
     const stats = [
         {
             number: "",
@@ -969,6 +1002,14 @@ export default function Portfolio() {
                                     <a href="#contact" className="px-6 sm:px-8 py-3 sm:py-4 border border-white/30 text-white font-medium rounded hover:border-white/80 transition-colors duration-300 text-sm sm:text-base">
                                                 Contact Me
                                     </a>
+                                    <a href="/Soukaina_Sbai_CV.pdf" download="Soukaina_Sbai_CV.pdf" className="group px-6 sm:px-8 py-3 sm:py-4 border border-white/30 text-white font-medium rounded hover:border-white/80 transition-colors duration-300 text-sm sm:text-base">
+                                        <span className="flex items-center justify-center">
+                                            Download CV
+                                            <svg className="w-3 h-3 sm:w-4 sm:h-4 ml-2 transition-transform duration-300 group-hover:translate-y-0.5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M12 3V16M12 16L7 11M12 16L17 11M5 21H19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                            </svg>
+                                        </span>
+                                    </a>
                                 </div>
                         </div>
                     </div>
@@ -1709,7 +1750,130 @@ export default function Portfolio() {
                     {/* Project Cards */}
                     <div className="project-cards min-h-[400px] w-full flex flex-col space-y-8 sm:space-y-12">
 
-                    {/* PROJECT 0 — ParaGestion ERP */}
+                    {/* PROJECT -1 — SmartGestion (SaaS) */}
+                    <motion.div
+                        className="relative group"
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
+                        transition={{ duration: 0.6 }}
+                    >
+
+                        <div
+                        className="card w-full rounded-2xl sm:rounded-3xl overflow-hidden transition-all duration-500 hover:shadow-2xl"
+                        style={{
+                            backgroundColor: darkMode ? "rgba(13,27,42,0.6)" : "rgba(255,255,255,0.9)",
+                            backdropFilter: "blur(20px)",
+                            border: `2px solid ${
+                            darkMode ? "rgba(232,112,164,0.2)" : "rgba(13,27,42,0.1)"
+                            }`,
+                            cursor: "default",
+                        }}
+                        >
+                        <div className="h-1 w-full bg-gradient-to-r from-[#E7C8A0] via-[#E870A4] to-[#E7C8A0] opacity-70 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+                        <div className="p-5 sm:p-6 md:p-8 lg:p-10">
+                            <div className="space-y-3 sm:space-y-4">
+                            <ProjectImage
+                                src="projects/landing-page.png"
+                                alt="SmartGestion SaaS"
+                            />
+                            {/* Status bar */}
+                            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                                <span className="text-[0.65rem] sm:text-xs px-3.5 py-1.5 bg-emerald-100 text-emerald-700 dark:bg-emerald-100 dark:text-emerald-700 rounded-full font-bold tracking-wide border border-emerald-500/40 dark:border-emerald-800/30 shadow-md shadow-emerald-500/20 dark:shadow-none flex items-center gap-2">
+                                <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_6px_1px_rgba(16,185,129,0.6)] dark:bg-emerald-500"></div>
+                                Live
+                                </span>
+                                <span
+                                className="text-[0.6rem] sm:text-xs uppercase tracking-wider opacity-50"
+                                style={{ color: darkMode ? "#F9F8F6" : "#0D1B2A" }}
+                                >
+                                SaaS • ERP Platform
+                                </span>
+                            </div>
+
+                            {/* Title & Description */}
+                            <div>
+                                <h3
+                                className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-2 group-hover:text-[#E7C8A0] transition-colors duration-300"
+                                style={{ color: darkMode ? "#F9F8F6" : "#0D1B2A" }}
+                                >
+                                SmartGestion
+                                </h3>
+
+                                <p
+                                className="text-sm sm:text-base md:text-lg leading-relaxed opacity-70"
+                                style={{ color: darkMode ? "#F9F8F6" : "#0D1B2A" }}
+                                >
+                                A cloud-based SaaS ERP that helps any business run smoothly from one simple place. SmartGestion brings sales, invoicing, inventory, purchasing, clients and finances together in a single dashboard — so owners always know their revenue, profit and stock in real time. Built for every industry with a fast, modern interface, multi-language support and clear reports, it replaces messy spreadsheets and scattered tools with one solution that saves time, cuts errors and helps businesses grow. This is the marketing landing page I designed and built to present the product and turn visitors into customers.
+                                </p>
+                            </div>
+
+                            {/* Tech badges */}
+                            <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1 sm:pt-2">
+                                <span className="px-4 py-2 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs sm:text-sm rounded-lg border border-cyan-500/20">
+                                React 19
+                                </span>
+                                <span className="px-4 py-2 bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs sm:text-sm rounded-lg border border-violet-500/20">
+                                TypeScript
+                                </span>
+                                <span className="px-4 py-2 bg-amber-500/10 text-amber-600 dark:text-amber-400 text-xs sm:text-sm rounded-lg border border-amber-500/20">
+                                Vite
+                                </span>
+                                <span className="px-4 py-2 bg-sky-500/10 text-sky-600 dark:text-sky-400 text-xs sm:text-sm rounded-lg border border-sky-500/20">
+                                Tailwind CSS 4
+                                </span>
+                                <span className="px-4 py-2 bg-fuchsia-500/10 text-fuchsia-600 dark:text-fuchsia-400 text-xs sm:text-sm rounded-lg border border-fuchsia-500/20">
+                                Framer Motion
+                                </span>
+                                <span className="px-4 py-2 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs sm:text-sm rounded-lg border border-indigo-500/20">
+                                i18next
+                                </span>
+                                <span className="px-4 py-2 bg-teal-500/10 text-teal-600 dark:text-teal-400 text-xs sm:text-sm rounded-lg border border-teal-500/20">
+                                Vercel
+                                </span>
+                            </div>
+                            </div>
+
+                            {/* Footer */}
+                            <div
+                            className="mt-5 sm:mt-6 md:mt-8 pt-4 border-t flex flex-wrap items-center gap-x-4 gap-y-3"
+                            style={{
+                                borderColor: darkMode ? "rgba(249,248,246,0.1)" : "rgba(13,27,42,0.1)",
+                            }}
+                            >
+                            <a
+                                href="https://github.com/soukaina258/SmartGestion-LadingPage"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[#E870A4]/20 hover:border-[#E870A4] hover:bg-[#E870A4]/10 transition-all duration-300"
+                                style={{ color: darkMode ? "#F9F8F6" : "#0D1B2A" }}
+                            >
+                                <svg width="18" height="18" className="sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                                </svg>
+                                <span className="text-sm font-medium">Source Code</span>
+                            </a>
+                            <a
+                                href="https://smartgestion.app/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                className="ml-auto inline-flex items-center gap-2 text-xs sm:text-sm font-medium px-4 py-2 rounded-lg bg-gradient-to-r from-[#E870A4] to-[#E7C8A0] text-white hover:shadow-lg hover:shadow-[#E870A4]/30 hover:-translate-y-0.5 transition-all duration-300"
+                            >
+                                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                                </svg>
+                                Visit Live Site
+                            </a>
+                            </div>
+                        </div>
+                        </div>
+                    </motion.div>
+
+                    {/* PROJECT 0 — Automobile ERP */}
                     <motion.div
                         className="relative group"
                         initial={{ opacity: 0, y: 30 }}
@@ -1734,13 +1898,13 @@ export default function Portfolio() {
                         <div className="p-5 sm:p-6 md:p-8 lg:p-10">
                             <div className="space-y-3 sm:space-y-4">
                             <ProjectGallery
-                                images={["projects/paragestion1.jpeg", "projects/paragestion2.png"]}
-                                alt="ParaGestion ERP"
+                                images={["projects/automobile1.png", "projects/paragestion2.png"]}
+                                alt="Automobile ERP"
                             />
                             {/* Status bar */}
                             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                                <span className="text-[0.65rem] sm:text-xs px-3 py-1 bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300 rounded-full font-medium border border-emerald-200 dark:border-emerald-800/30 flex items-center gap-2">
-                                <div className="w-1.5 h-1.5 rounded-full bg-emerald-600"></div>
+                                <span className="text-[0.65rem] sm:text-xs px-3.5 py-1.5 bg-emerald-100 text-emerald-700 dark:bg-emerald-100 dark:text-emerald-700 rounded-full font-bold tracking-wide border border-emerald-500/40 dark:border-emerald-800/30 shadow-md shadow-emerald-500/20 dark:shadow-none flex items-center gap-2">
+                                <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_6px_1px_rgba(16,185,129,0.6)] dark:bg-emerald-500"></div>
                                 Completed
                                 </span>
                                 <span
@@ -1757,14 +1921,14 @@ export default function Portfolio() {
                                 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-2 group-hover:text-[#E7C8A0] transition-colors duration-300"
                                 style={{ color: darkMode ? "#F9F8F6" : "#0D1B2A" }}
                                 >
-                                ParaGestion ERP
+                                Automobile ERP
                                 </h3>
 
                                 <p
                                 className="text-sm sm:text-base md:text-lg leading-relaxed opacity-70"
                                 style={{ color: darkMode ? "#F9F8F6" : "#0D1B2A" }}
                                 >
-                                A full management solution (ERP) for parapharmacies, available as both a native desktop app (Tauri 2 / Rust) and a web app. It covers invoicing, commercial offers, stock movements, purchase & supplier orders, clients, suppliers and financial dashboards — with multilingual support (FR / AR), light/dark themes, charts, PDF/print generation and Excel export.
+                                A full management solution (ERP) for automobile businesses, available as both a native desktop app (Tauri 2 / Rust) and a web app. It handles invoicing, commercial offers, stock movements, purchase and supplier orders, clients, suppliers and financial dashboards — with multilingual support (FR / AR), light and dark themes, charts, PDF and print generation, and Excel export.
                                 </p>
                             </div>
 
@@ -1856,7 +2020,7 @@ export default function Portfolio() {
                         </div>
                     </motion.div>
 
-                    {/* PROJECT 0.5 — OptiGestion ERP */}
+                    {/* PROJECT 0.5 — Optic ERP */}
                     <motion.div
                         className="relative group"
                         initial={{ opacity: 0, y: 30 }}
@@ -1882,13 +2046,13 @@ export default function Portfolio() {
                             <div className="space-y-3 sm:space-y-4">
                             <ProjectGallery
                                 images={["projects/Optigestion.png", "projects/Optigestion2.png"]}
-                                alt="OptiGestion ERP"
+                                alt="Optic ERP"
                             />
                             {/* Status bar */}
                             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                                <span className="text-[0.65rem] sm:text-xs px-3 py-1 bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300 rounded-full font-medium border border-amber-200 dark:border-amber-800/30 flex items-center gap-2">
-                                <div className="w-1.5 h-1.5 rounded-full bg-amber-600 animate-pulse"></div>
-                                In Progress
+                                <span className="text-[0.65rem] sm:text-xs px-3.5 py-1.5 bg-emerald-100 text-emerald-700 dark:bg-emerald-100 dark:text-emerald-700 rounded-full font-bold tracking-wide border border-emerald-500/40 dark:border-emerald-800/30 shadow-md shadow-emerald-500/20 dark:shadow-none flex items-center gap-2">
+                                <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_6px_1px_rgba(16,185,129,0.6)] dark:bg-emerald-500"></div>
+                                Completed
                                 </span>
                                 <span
                                 className="text-[0.6rem] sm:text-xs uppercase tracking-wider opacity-50"
@@ -1904,14 +2068,14 @@ export default function Portfolio() {
                                 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-2 group-hover:text-[#E7C8A0] transition-colors duration-300"
                                 style={{ color: darkMode ? "#F9F8F6" : "#0D1B2A" }}
                                 >
-                                OptiGestion ERP
+                                Optic ERP
                                 </h3>
 
                                 <p
                                 className="text-sm sm:text-base md:text-lg leading-relaxed opacity-70"
                                 style={{ color: darkMode ? "#F9F8F6" : "#0D1B2A" }}
                                 >
-                                A full management solution (ERP) for opticians, covering invoicing, prescriptions, stock movements, purchase & supplier orders, clients, suppliers and financial dashboards — with multilingual support (FR / AR), light/dark themes, charts, PDF/print generation and Excel export. The web version is currently under development, with a native desktop version coming soon after.
+                                A full management solution (ERP) for opticians, covering invoicing, prescriptions, stock movements, purchase & supplier orders, clients, suppliers and financial dashboards — with multilingual support (FR / AR), light/dark themes, charts, PDF/print generation and Excel export. Available as both a live web application and a native desktop version.
                                 </p>
                             </div>
 
@@ -1967,28 +2131,26 @@ export default function Portfolio() {
                                 className="flex items-center gap-2 text-xs sm:text-sm opacity-60"
                                 style={{ color: darkMode ? "#F9F8F6" : "#0D1B2A" }}
                             >
-                                <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none">
-                                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                                <path
-                                    className="opacity-75"
-                                    fill="currentColor"
-                                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                                ></path>
-                                </svg>
-                                <span>Web version currently under development...</span>
-                            </div>
-                            <div
-                                className="flex items-center gap-2 text-xs sm:text-sm opacity-60"
-                                style={{ color: darkMode ? "#F9F8F6" : "#0D1B2A" }}
-                            >
-                                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <rect x="2" y="4" width="20" height="14" rx="2" />
-                                <path d="M8 20h8M12 18v2" />
-                                </svg>
-                                <span>Desktop version coming soon</span>
-                            </div>
-                            <a
-                                href="https://optique-eight.vercel.app/"
+                                 <svg className="w-4 h-4 text-emerald-500" viewBox="0 0 24 24" fill="none">
+                                 <path
+                                     fill="currentColor"
+                                     d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                                 ></path>
+                                 </svg>
+                                 <span>Completed</span>
+                             </div>
+                             <div
+                                 className="flex items-center gap-2 text-xs sm:text-sm opacity-60"
+                                 style={{ color: darkMode ? "#F9F8F6" : "#0D1B2A" }}
+                             >
+                                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                 <rect x="2" y="4" width="20" height="14" rx="2" />
+                                 <path d="M8 20h8M12 18v2" />
+                                 </svg>
+                                 <span>Desktop &amp; Web — both versions available</span>
+                             </div>
+                             <a
+                                 href="https://optique-eight.vercel.app/"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={(e) => e.stopPropagation()}
@@ -2035,8 +2197,8 @@ export default function Portfolio() {
                             />
                             {/* Status bar */}
                             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                                <span className="text-[0.65rem] sm:text-xs px-3 py-1 bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300 rounded-full font-medium border border-emerald-200 dark:border-emerald-800/30 flex items-center gap-2">
-                                <div className="w-1.5 h-1.5 rounded-full bg-emerald-600"></div>
+                                <span className="text-[0.65rem] sm:text-xs px-3.5 py-1.5 bg-emerald-100 text-emerald-700 dark:bg-emerald-100 dark:text-emerald-700 rounded-full font-bold tracking-wide border border-emerald-500/40 dark:border-emerald-800/30 shadow-md shadow-emerald-500/20 dark:shadow-none flex items-center gap-2">
+                                <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_6px_1px_rgba(16,185,129,0.6)] dark:bg-emerald-500"></div>
                                 Completed
                                 </span>
                                 <span
@@ -2136,8 +2298,8 @@ export default function Portfolio() {
                             />
                             {/* Status bar */}
                             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                                <span className="text-[0.65rem] sm:text-xs px-3 py-1 bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300 rounded-full font-medium border border-emerald-200 dark:border-emerald-800/30 flex items-center gap-2">
-                                <div className="w-1.5 h-1.5 rounded-full bg-emerald-600"></div>
+                                <span className="text-[0.65rem] sm:text-xs px-3.5 py-1.5 bg-emerald-100 text-emerald-700 dark:bg-emerald-100 dark:text-emerald-700 rounded-full font-bold tracking-wide border border-emerald-500/40 dark:border-emerald-800/30 shadow-md shadow-emerald-500/20 dark:shadow-none flex items-center gap-2">
+                                <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_6px_1px_rgba(16,185,129,0.6)] dark:bg-emerald-500"></div>
                                 Completed
                                 </span>
                                 <span
@@ -2235,7 +2397,7 @@ export default function Portfolio() {
                             />
                             {/* Status + Category */}
                             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                                <span className="text-[0.65rem] sm:text-xs px-2.5 sm:px-3 py-1 sm:py-1.5 bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300 rounded-full font-medium border border-green-200 dark:border-green-800/30 flex items-center gap-1.5">
+                                <span className="text-[0.65rem] sm:text-xs px-3 sm:px-3.5 py-1 sm:py-1.5 bg-emerald-100 text-emerald-700 dark:bg-emerald-100 dark:text-emerald-700 rounded-full font-bold tracking-wide border border-emerald-500/40 dark:border-emerald-800/30 shadow-md shadow-emerald-500/20 dark:shadow-none flex items-center gap-1.5">
                                 <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
                                     <path
                                     fillRule="evenodd"
@@ -2361,7 +2523,7 @@ export default function Portfolio() {
                             />
                             {/* Status + Category */}
                             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                                <span className="text-[0.65rem] sm:text-xs px-2.5 sm:px-3 py-1 sm:py-1.5 bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300 rounded-full font-medium border border-green-200 dark:border-green-800/30 flex items-center gap-1.5">
+                                <span className="text-[0.65rem] sm:text-xs px-3 sm:px-3.5 py-1 sm:py-1.5 bg-emerald-100 text-emerald-700 dark:bg-emerald-100 dark:text-emerald-700 rounded-full font-bold tracking-wide border border-emerald-500/40 dark:border-emerald-800/30 shadow-md shadow-emerald-500/20 dark:shadow-none flex items-center gap-1.5">
                                 <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
                                     <path
                                     fillRule="evenodd"
@@ -2493,7 +2655,7 @@ export default function Portfolio() {
                             />
                             {/* Status + Category */}
                             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                                <span className="text-[0.65rem] sm:text-xs px-2.5 sm:px-3 py-1 sm:py-1.5 bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300 rounded-full font-medium border border-green-200 dark:border-green-800/30 flex items-center gap-1.5">
+                                <span className="text-[0.65rem] sm:text-xs px-3 sm:px-3.5 py-1 sm:py-1.5 bg-emerald-100 text-emerald-700 dark:bg-emerald-100 dark:text-emerald-700 rounded-full font-bold tracking-wide border border-emerald-500/40 dark:border-emerald-800/30 shadow-md shadow-emerald-500/20 dark:shadow-none flex items-center gap-1.5">
                                 <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
                                     <path
                                     fillRule="evenodd"
@@ -2659,19 +2821,6 @@ export default function Portfolio() {
                             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60"></div>
                             <div className="absolute inset-0 bg-gradient-to-br from-[#E870A4]/20 via-transparent to-[#E7C8A0]/20 mix-blend-overlay"></div>
                             <div className="absolute inset-0 bg-gradient-to-br from-[#E870A4]/0 to-[#E7C8A0]/0 group-hover:from-[#E870A4]/20 group-hover:to-[#E7C8A0]/20 transition-all duration-500 opacity-0 group-hover:opacity-100"></div>
-                        </motion.div>
-                        
-                        <motion.div 
-                            className="absolute -bottom-4 -right-4 sm:-bottom-6 sm:-right-6 w-[100px] h-[100px] sm:w-[120px] sm:h-[120px] md:w-[140px] md:h-[140px] bg-gradient-to-br from-[#E870A4] to-[#E7C8A0] rounded-full flex items-center justify-center shadow-lg"
-                            initial={{ rotate: 12, scale: 0.9, opacity: 0 }}
-                            animate={{ rotate: 12, scale: 1, opacity: 1 }}
-                            transition={{ delay: 0.4, duration: 0.6 }}
-                            whileHover={{ rotate: 0, scale: 1.05 }}
-                        >
-                            <div className="absolute inset-[3px] rounded-full bg-black flex flex-col items-center justify-center text-white">
-                                <span className="text-2xl sm:text-3xl md:text-4xl font-bold">5+</span>
-                                <span className="text-[0.6rem] sm:text-xs tracking-wide mt-1">YEARS EXP</span>
-                            </div>
                         </motion.div>
                     </motion.div>
                     
@@ -3381,6 +3530,62 @@ export default function Portfolio() {
                     </div>
                 </div>
             </footer>
+
+            {/* Scroll progress "charging" bar (top of page) */}
+            <div
+                className="scroll-progress-bar"
+                style={{ transform: `scaleX(${scrollProgress})` }}
+                aria-hidden="true"
+            />
+
+            {/* Scroll-to-top button with circular progress ring */}
+            <motion.button
+                type="button"
+                onClick={scrollToTop}
+                aria-label="Scroll to top"
+                className="scroll-top-btn"
+                initial={{ opacity: 0, scale: 0 }}
+                animate={{
+                    opacity: showScrollTop ? 1 : 0,
+                    scale: showScrollTop ? 1 : 0,
+                }}
+                transition={{ duration: 0.3, type: "spring" }}
+                style={{ pointerEvents: showScrollTop ? "auto" : "none" }}
+            >
+                <svg className="scroll-top-ring" width="61" height="61" viewBox="0 0 61 61">
+                    <circle
+                        cx="30.5"
+                        cy="30.5"
+                        r="28"
+                        fill="none"
+                        stroke="rgba(255,255,255,0.25)"
+                        strokeWidth="3"
+                    />
+                    <circle
+                        cx="30.5"
+                        cy="30.5"
+                        r="28"
+                        fill="none"
+                        stroke="#fff"
+                        strokeWidth="3"
+                        strokeLinecap="round"
+                        strokeDasharray={2 * Math.PI * 28}
+                        strokeDashoffset={2 * Math.PI * 28 * (1 - scrollProgress)}
+                        style={{ transition: "stroke-dashoffset 0.1s linear" }}
+                    />
+                </svg>
+                <svg
+                    className="w-5 h-5 relative z-10"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                >
+                    <path d="M18 15l-6-6-6 6" />
+                </svg>
+            </motion.button>
 
             <motion.a
                 href="https://wa.me/212707875976?text=Hi%20Soukaina,%20I'd%20like%20to%20discuss%20a%20project"
