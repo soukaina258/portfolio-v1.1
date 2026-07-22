@@ -1750,6 +1750,137 @@ export default function Portfolio() {
                     {/* Project Cards */}
                     <div className="project-cards min-h-[400px] w-full flex flex-col space-y-8 sm:space-y-12">
 
+                    {/* PROJECT — Tiffin Management Service */}
+                    <motion.div
+                        className="relative group"
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.1, margin: "0px 0px -10% 0px" }}
+                        transition={{ duration: 0.6 }}
+                    >
+
+                        <div
+                        className="card w-full rounded-2xl sm:rounded-3xl overflow-hidden transition-all duration-500 hover:shadow-2xl"
+                        style={{
+                            backgroundColor: darkMode ? "rgba(13,27,42,0.6)" : "rgba(255,255,255,0.9)",
+                            backdropFilter: "blur(20px)",
+                            border: `2px solid ${
+                            darkMode ? "rgba(232,112,164,0.2)" : "rgba(13,27,42,0.1)"
+                            }`,
+                            cursor: "default",
+                        }}
+                        >
+                        <div className="h-1 w-full bg-gradient-to-r from-[#E7C8A0] via-[#E870A4] to-[#E7C8A0] opacity-70 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+                        <div className="p-5 sm:p-6 md:p-8 lg:p-10">
+                            <div className="space-y-3 sm:space-y-4">
+                            <ProjectGallery
+                                images={[
+                                    "projects/tifin-desktop2.png",
+                                    "projects/tifin-desktop3.png",
+                                    "projects/tifin-mobile.png",
+                                    "projects/tifin-desktop1.png",
+                                ]}
+                                alt="Tiffin Management Service"
+                            />
+                            {/* Status bar */}
+                            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                                <span className="text-[0.65rem] sm:text-xs px-3.5 py-1.5 bg-emerald-100 text-emerald-700 dark:bg-emerald-100 dark:text-emerald-700 rounded-full font-bold tracking-wide border border-emerald-500/40 dark:border-emerald-800/30 shadow-md shadow-emerald-500/20 dark:shadow-none flex items-center gap-2">
+                                <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_6px_1px_rgba(16,185,129,0.6)] dark:bg-emerald-500"></div>
+                                Completed
+                                </span>
+                                <span
+                                className="text-[0.6rem] sm:text-xs uppercase tracking-wider opacity-50"
+                                style={{ color: darkMode ? "#F9F8F6" : "#0D1B2A" }}
+                                >
+                                Full-Stack • Web &amp; Mobile • Admin Panel
+                                </span>
+                            </div>
+
+                            {/* Title & Description */}
+                            <div>
+                                <h3
+                                className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-2 group-hover:text-[#E7C8A0] transition-colors duration-300"
+                                style={{ color: darkMode ? "#F9F8F6" : "#0D1B2A" }}
+                                >
+                                Tiffin Management Service
+                                </h3>
+
+                                <p
+                                className="text-sm sm:text-base md:text-lg leading-relaxed opacity-70"
+                                style={{ color: darkMode ? "#F9F8F6" : "#0D1B2A" }}
+                                >
+                                A full-stack meal subscription platform for a home / cloud kitchen. Customers order daily tiffin meals from a mobile app, while the owner manages everything from a web admin panel. It supports two kinds of users: subscription users who are added to every meal automatically (they only opt-out to skip), and manual users who opt-in before a daily cutoff time. Each user has a wallet, and at the cutoff a scheduled job runs every minute to confirm orders, deduct meal prices from wallets safely, and generate the final meal-preparation list (with CSV / Excel export). The admin dashboard shows live KPIs, revenue charts, customer management, orders, and reports.
+                                </p>
+                            </div>
+
+                            {/* Tech badges */}
+                            <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1 sm:pt-2">
+                                <span className="px-4 py-2 bg-rose-500/10 text-rose-600 dark:text-rose-400 text-xs sm:text-sm rounded-lg border border-rose-500/20">
+                                NestJS
+                                </span>
+                                <span className="px-4 py-2 bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs sm:text-sm rounded-lg border border-violet-500/20">
+                                TypeScript
+                                </span>
+                                <span className="px-4 py-2 bg-green-500/10 text-green-600 dark:text-green-400 text-xs sm:text-sm rounded-lg border border-green-500/20">
+                                Node.js
+                                </span>
+                                <span className="px-4 py-2 bg-teal-500/10 text-teal-600 dark:text-teal-400 text-xs sm:text-sm rounded-lg border border-teal-500/20">
+                                Prisma
+                                </span>
+                                <span className="px-4 py-2 bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs sm:text-sm rounded-lg border border-blue-500/20">
+                                PostgreSQL
+                                </span>
+                                <span className="px-4 py-2 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs sm:text-sm rounded-lg border border-cyan-500/20">
+                                React
+                                </span>
+                                <span className="px-4 py-2 bg-sky-500/10 text-sky-600 dark:text-sky-400 text-xs sm:text-sm rounded-lg border border-sky-500/20">
+                                Tailwind CSS
+                                </span>
+                                <span className="px-4 py-2 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs sm:text-sm rounded-lg border border-indigo-500/20">
+                                React Native
+                                </span>
+                                <span className="px-4 py-2 bg-amber-500/10 text-amber-600 dark:text-amber-400 text-xs sm:text-sm rounded-lg border border-amber-500/20">
+                                JWT Auth
+                                </span>
+                                <span className="px-4 py-2 bg-slate-500/10 text-slate-600 dark:text-slate-400 text-xs sm:text-sm rounded-lg border border-slate-500/20">
+                                Docker
+                                </span>
+                            </div>
+                            </div>
+
+                            {/* Footer */}
+                            <div
+                            className="mt-5 sm:mt-6 md:mt-8 pt-4 border-t flex flex-wrap items-center gap-x-4 gap-y-3"
+                            style={{
+                                borderColor: darkMode ? "rgba(249,248,246,0.1)" : "rgba(13,27,42,0.1)",
+                            }}
+                            >
+                            <span
+                                className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[#E870A4]/20"
+                                style={{ color: darkMode ? "#F9F8F6" : "#0D1B2A" }}
+                            >
+                                <svg width="18" height="18" className="sm:w-5 sm:h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                                <rect x="2" y="4" width="20" height="14" rx="2" />
+                                <path d="M8 20h8M12 16v4" />
+                                </svg>
+                                <span className="text-sm font-medium">Web Admin + Mobile App</span>
+                            </span>
+                            <span
+                                className="ml-auto inline-flex items-center gap-2 text-xs sm:text-sm font-medium px-4 py-2 rounded-lg opacity-60"
+                                style={{ color: darkMode ? "#F9F8F6" : "#0D1B2A" }}
+                            >
+                                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <rect x="3" y="11" width="18" height="11" rx="2" />
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                </svg>
+                                Private client project
+                            </span>
+                            </div>
+                        </div>
+                        </div>
+                    </motion.div>
+
                     {/* PROJECT -1 — SmartGestion (SaaS) */}
                     <motion.div
                         className="relative group"
